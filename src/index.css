@@ -1,0 +1,133 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;700;800&family=Vazirmatn:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+  --font-display: 'Noto Kufi Arabic', 'Vazirmatn', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Vazirmatn', ui-monospace, Consolas, monospace;
+
+  /* ڕەنگەکان لە CSS variable ـەوە دێن تا تیمی تاریک/ڕووناک بگۆڕدرێت */
+  --color-bg: var(--c-bg);
+  --color-panel: var(--c-panel);
+  --color-surface: var(--c-surface);
+  --color-raised: var(--c-raised);
+  --color-line: var(--c-line);
+  --color-line-strong: var(--c-line-strong);
+  --color-code: var(--c-code);
+  --color-fg: var(--c-fg);
+  --color-muted: var(--c-muted);
+  --color-subtle: var(--c-subtle);
+  --color-sun: var(--c-sun);
+  --color-sun-ink: #2a1d03;
+  --color-leaf: var(--c-leaf);
+
+  --shadow-soft: 0 10px 40px -16px rgb(0 0 0 / .45);
+  --animate-rise: rise .38s cubic-bezier(.2, .8, .2, 1) both;
+  --shadow-pop: 0 28px 70px -18px rgb(0 0 0 / .75), 0 0 0 1px rgb(255 255 255 / .05);
+  --animate-pop: pop .18s cubic-bezier(.2, .8, .2, 1);
+  --animate-fade: fade .18s ease-out;
+
+  @keyframes pop {
+    from { opacity: 0; transform: translateY(6px) scale(.98); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes drift {
+    from { transform: translate3d(-3%, -2%, 0) scale(1); }
+    to { transform: translate3d(3%, 3%, 0) scale(1.08); }
+  }
+  @keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
+
+/* تیمی تاریکی */
+:root {
+  --c-bg: #0f1412; --c-panel: #151c1a; --c-surface: #1b2421; --c-raised: #242f2b;
+  --c-line: #26312d; --c-line-strong: #364540; --c-code: #111816;
+  --c-fg: #eef4f1; --c-muted: #a0b1aa; --c-subtle: #71837c;
+  --c-sun: #f3c15f; --c-leaf: #74d9ae;
+  --glow-a: 116 217 174; --glow-b: 243 193 95; --glow-c: 240 138 138;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; color-scheme: dark; }
+  html[data-theme] * {
+    transition-property: background-color, border-color, color, fill, stroke, outline-color, text-decoration-color, box-shadow, transform, opacity;
+    transition-duration: 180ms;
+    transition-timing-function: ease;
+  }
+  body {
+    margin: 0;
+    direction: rtl;
+    font-family: var(--font-sans);
+    background: var(--color-bg);
+    color: var(--color-fg);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    transition: background-color .18s ease, color .18s ease;
+  }
+  /* پاشبنەمای ئارام: سێ درەوشانەوەی نەرم بە ڕەنگی ئاڵا کە زۆر hêdî دەجووڵێن */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: -15%;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(38% 34% at 18% 12%, rgb(var(--glow-a) / .14), transparent 70%),
+      radial-gradient(34% 30% at 86% 8%, rgb(var(--glow-b) / .12), transparent 70%),
+      radial-gradient(40% 38% at 72% 96%, rgb(var(--glow-c) / .09), transparent 70%);
+    animation: drift 26s ease-in-out infinite alternate;
+  }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  ::selection { background: rgb(243 193 95 / .3); }
+  :focus-visible { outline: 2px solid var(--color-sun); outline-offset: 2px; }
+  * { scrollbar-width: thin; scrollbar-color: var(--color-line-strong) transparent; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; animation: none !important; }
+  }
+}
+
+@layer components {
+  /* هێڵی سەرەوەی هەموو پانێڵەکان — هەمان بەرزی لە هەمووی */
+  .bar {
+    @apply flex h-11 shrink-0 items-center gap-2 border-b border-line px-3;
+  }
+  .icon-btn {
+    @apply grid size-8 shrink-0 place-items-center rounded-xl text-muted transition hover:bg-raised hover:text-fg;
+  }
+  .btn {
+    @apply inline-flex h-9 items-center justify-center gap-2 rounded-xl px-3.5 text-sm font-medium transition active:scale-[.97];
+  }
+  .btn-outline {
+    @apply border border-line-strong bg-surface text-fg hover:border-subtle hover:bg-raised;
+  }
+  .btn-quiet {
+    @apply text-muted hover:bg-raised hover:text-fg;
+  }
+  .btn-primary {
+    @apply bg-linear-to-b from-[#f8d283] to-sun font-bold text-sun-ink shadow-[0_8px_24px_-8px_rgb(243_193_95/.7)] hover:brightness-105 hover:-translate-y-px;
+  }
+  .eyebrow {
+    @apply text-[11px] font-semibold tracking-wide text-subtle;
+  }
+}
+
+/* ڕەنگی سینتاکس — ئیدیتۆر و پێشاندانی لاندینگ */
+.tk-c { color: var(--c-subtle); font-style: italic; }
+.tk-s { color: #e6c98f; }
+.tk-n { color: #f19a72; }
+.tk-k { color: #c3a1f5; }
+.tk-f { color: #7fb4f6; }
+.tk-t { color: #f0a35e; }
+.tk-tag { color: #f2788a; }
+.tk-a { color: #e9c46a; }
+.tk-p { color: #7fd1c4; }
+
