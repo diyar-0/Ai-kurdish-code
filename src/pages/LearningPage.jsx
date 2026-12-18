@@ -1,5 +1,5 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronLeft, Clipboard, ClipboardCheck, Code2, Eye, Menu, Pencil, RotateCcw, Search, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronLeft, Clipboard, ClipboardCheck, Code2, Eye, Menu, Monitor, Maximize2, Minimize2, Pencil, RotateCcw, Search, Smartphone, Tablet, X } from 'lucide-react';
 import previewStylesUrl from '../index.css?url';
 import { COURSES, COURSE_CATEGORIES } from '../data/courses';
 import { COURSE_LESSON_NOTES, HTML_FOUNDATION, getCourseExamples, getCourseLessonExample, getPreviewDocument } from '../data/courseContent';
@@ -105,6 +105,22 @@ function CodeExample({ title, code, language = 'text', preview, previewCode = co
   const highlightRef = useRef(null);
   const previewFrameRef = useRef(null);
   const previewFrameId = useId();
+  const [previewDevice, setPreviewDevice] = useState('desktop');
+  const [previewExpanded, setPreviewExpanded] = useState(false);
+
+  useEffect(() => {
+    if (!previewExpanded) return;
+    const handleEscape = (event) => {
+      if (event.key === 'Escape') setPreviewExpanded(false);
+    };
+    window.addEventListener('keydown', handleEscape);
+    return () => window.removeEventListener('keydown', handleEscape);
+  }, [previewExpanded]);
+
+  useEffect(() => {
+    const sizes = { desktop: 420, tablet: 620, mobile: 720 };
+    setPreviewHeight(sizes[previewDevice] ?? 420);
+  }, [previewDevice]);
 
   useEffect(() => {
     setEditableCode(code);
@@ -115,13 +131,15 @@ function CodeExample({ title, code, language = 'text', preview, previewCode = co
     const handlePreviewResize = (event) => {
       if (event.source !== previewFrameRef.current?.contentWindow) return;
       if (event.data?.type !== 'akc-preview-size' || event.data.id !== previewFrameId) return;
-      const height = Math.max(160, Math.min(960, Math.ceil(Number(event.data.height) || 0)));
+      const minimumHeight = previewDevice === 'mobile' ? 720 : previewDevice === 'tablet' ? 620 : 420;
+      const measuredHeight = Math.ceil(Number(event.data.height) || 0);
+      const height = Math.max(minimumHeight, Math.min(1200, measuredHeight));
       setPreviewHeight((current) => current === height ? current : height);
     };
 
     window.addEventListener('message', handlePreviewResize);
     return () => window.removeEventListener('message', handlePreviewResize);
-  }, [previewFrameId]);
+  }, [previewFrameId, previewDevice]);
 
   const isEdited = editableCode !== code;
   const hasPreview = Boolean(preview);
@@ -225,26 +243,58 @@ function CodeExample({ title, code, language = 'text', preview, previewCode = co
               </div>
             )}
             {hasPreview && (
-              <div className="p-3">
-                <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0b1110] shadow-[0_18px_45px_-24px_rgba(0,0,0,.85)]">
-                  <div className="flex h-10 items-center gap-2 border-b border-white/8 bg-[#111817] px-3" dir="ltr">
+              <div className={previewExpanded ? 'fixed inset-3 z-[80] flex flex-col rounded-3xl border border-line-strong bg-[#0b1110] p-3 shadow-pop sm:inset-5' : 'p-3'}>
+                {previewExpanded && (
+                  <div className="absolute inset-0 -z-10 bg-black/70 backdrop-blur-md" onClick={() => setPreviewExpanded(false)} />
+                )}
+                <div className="mx-auto flex min-h-0 w-full flex-1 flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0b1110] shadow-[0_18px_45px_-24px_rgba(0,0,0,.85)]">
+                  <div className="flex h-12 shrink-0 items-center gap-2 border-b border-white/8 bg-[#111817] px-3" dir="ltr">
                     <span className="size-2.5 rounded-full bg-[#ff6b6b]/90" />
                     <span className="size-2.5 rounded-full bg-[#f4bd50]/90" />
                     <span className="size-2.5 rounded-full bg-[#74d9ae]/90" />
-                    <span className="mx-auto max-w-[65%] truncate rounded-md border border-white/8 bg-black/20 px-3 py-1 text-[10px] text-slate-400">
-                      live-preview.local
-                    </span>
-                    <span className="size-2.5" />
+                    <div className="mx-auto flex items-center gap-1 rounded-xl border border-white/8 bg-black/20 p-1" dir="ltr">
+                      {[
+                        { id: 'desktop', label: 'کامپیوتەر', icon: Monitor },
+                        { id: 'tablet', label: 'تابلێت', icon: Tablet },
+                        { id: 'mobile', label: 'مۆبایل', icon: Smartphone },
+                      ].map(({ id, label, icon: DeviceIcon }) => (
+                        <button
+                          type="button"
+                          key={id}
+                          onClick={() => setPreviewDevice(id)}
+                          aria-label={label}
+                          title={label}
+                          className={`grid size-8 place-items-center rounded-lg transition ${previewDevice === id ? 'bg-sun text-sun-ink shadow-sm' : 'text-slate-400 hover:bg-white/8 hover:text-white'}`}
+                        >
+                          <DeviceIcon size={15} />
+                        </button>
+                      ))}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setPreviewExpanded((expanded) => !expanded)}
+                      aria-label={previewExpanded ? 'دەرچوون لە شاشەی تەواو' : 'گەورەکردنی preview'}
+                      title={previewExpanded ? 'دەرچوون لە شاشەی تەواو' : 'گەورەکردن'}
+                      className="grid size-8 place-items-center rounded-lg text-slate-400 transition hover:bg-white/8 hover:text-white"
+                    >
+                      {previewExpanded ? <Minimize2 size={15} /> : <Maximize2 size={15} />}
+                    </button>
                   </div>
-                  <iframe
-                    title={`پیشاندانی ${title}`}
-                    sandbox="allow-scripts"
-                    referrerPolicy="no-referrer"
-                    ref={previewFrameRef}
-                    srcDoc={getPreviewDocument(livePreview, { stylesheetUrl: previewStylesUrl, headMarkup: livePreviewHead, frameId: previewFrameId })}
-                    className="block w-full border-0 bg-white"
-                    style={{ height: previewHeight }}
-                  />
+                  <div className="flex min-h-0 flex-1 items-start justify-center overflow-auto bg-[radial-gradient(circle_at_50%_0%,rgba(116,217,174,.10),transparent_36%),#090d0c] p-3 sm:p-5">
+                    <iframe
+                      title={`پیشاندانی ${title}`}
+                      sandbox="allow-scripts"
+                      referrerPolicy="no-referrer"
+                      ref={previewFrameRef}
+                      srcDoc={getPreviewDocument(livePreview, { stylesheetUrl: previewStylesUrl, headMarkup: livePreviewHead, frameId: previewFrameId })}
+                      className="block shrink-0 rounded-xl border border-black/10 bg-white shadow-[0_20px_60px_-28px_rgba(0,0,0,.9)]"
+                      style={{
+                        width: previewDevice === 'desktop' ? '100%' : previewDevice === 'tablet' ? '768px' : '390px',
+                        maxWidth: previewDevice === 'desktop' ? '100%' : 'calc(100% - 12px)',
+                        height: previewExpanded ? 'calc(100vh - 140px)' : previewHeight,
+                      }}
+                    />
+                  </div>
                 </div>
               </div>
             )}
