@@ -335,7 +335,13 @@ function ExampleBrowser({ examples, selectedIndex, onSelect, courseId, preview =
           previewCode={courseId === 'javascript'
             ? (editedCode) => makeJavaScriptPreview(editedCode)
             : example.previewCode ?? example.code}
-          previewHead={courseId === 'css' ? (editedCode) => `<style>${editedCode}</style>` : example.previewHead}
+          previewHead={
+            courseId === 'css'
+              ? (editedCode) => `<style>${editedCode}</style>`
+              : courseId === 'tailwind'
+                ? '<script src="https://cdn.tailwindcss.com"></script>'
+                : example.previewHead
+          }
           previewNote={example.previewNote ?? example.note}
           terminalOutput={example.terminalOutput ?? example.output}
           terminalLabel={courseId}
