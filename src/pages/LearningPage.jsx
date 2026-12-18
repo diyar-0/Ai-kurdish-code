@@ -225,16 +225,27 @@ function CodeExample({ title, code, language = 'text', preview, previewCode = co
               </div>
             )}
             {hasPreview && (
-              <div className="bg-white p-2">
-                <iframe
-                  title={`پیشاندانی ${title}`}
-                  sandbox="allow-scripts"
-                  referrerPolicy="no-referrer"
-                  ref={previewFrameRef}
-                  srcDoc={getPreviewDocument(livePreview, { stylesheetUrl: previewStylesUrl, headMarkup: livePreviewHead, frameId: previewFrameId })}
-                  className="w-full rounded-lg border-0 bg-white"
-                  style={{ height: previewHeight }}
-                />
+              <div className="p-3">
+                <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0b1110] shadow-[0_18px_45px_-24px_rgba(0,0,0,.85)]">
+                  <div className="flex h-10 items-center gap-2 border-b border-white/8 bg-[#111817] px-3" dir="ltr">
+                    <span className="size-2.5 rounded-full bg-[#ff6b6b]/90" />
+                    <span className="size-2.5 rounded-full bg-[#f4bd50]/90" />
+                    <span className="size-2.5 rounded-full bg-[#74d9ae]/90" />
+                    <span className="mx-auto max-w-[65%] truncate rounded-md border border-white/8 bg-black/20 px-3 py-1 text-[10px] text-slate-400">
+                      live-preview.local
+                    </span>
+                    <span className="size-2.5" />
+                  </div>
+                  <iframe
+                    title={`پیشاندانی ${title}`}
+                    sandbox="allow-scripts"
+                    referrerPolicy="no-referrer"
+                    ref={previewFrameRef}
+                    srcDoc={getPreviewDocument(livePreview, { stylesheetUrl: previewStylesUrl, headMarkup: livePreviewHead, frameId: previewFrameId })}
+                    className="block w-full border-0 bg-white"
+                    style={{ height: previewHeight }}
+                  />
+                </div>
               </div>
             )}
             {isEdited && showTerminalOutput && (
