@@ -23,7 +23,7 @@ export const HTML_FOUNDATION = {
   ],
   examples: [
     { title: 'پەڕەی سادە', description: 'سەردێڕ و پارەگراف دوو تاگی بنەڕەتین بۆ پیشاندانی ناوەڕۆکی نووسراو.', code: '<h1>فێرگەی کۆد</h1>\n<p>بەخێربێیت بۆ وانەی HTML.</p>' },
-    { title: 'بەستەر و وێنە', description: 'تاگی a بە href بەستەر دروست دەکات؛ img وێنە پیشان دەدات و alt واتای وێنە بۆ خوێنەری شاشە دەنووسێت.', code: '<a href="https://example.com">سەردانی وێبسایت</a>\n<img src="photo.jpg" alt="وێنەی سروشت">' },
+    { title: 'بەستەر و وێنە', description: 'تاگی a بە href بەستەر دروست دەکات؛ img وێنە لە ڕاستەوخۆی بەستەرێکی وێنە پیشان دەدات و alt واتای وێنە بۆ خوێنەری شاشە دەنووسێت.', code: '<a href="https://example.com">سەردانی وێبسایت</a>\n<img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=600&q=80" alt="وێنەی سروشت" style="width:100%;max-width:360px;border-radius:12px">' },
     { title: 'لیست', description: 'ul لیستی خاڵ‌دار دروست دەکات و هەر li دانەیەکی ناو لیستەکەیە.', code: '<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n  <li>JavaScript</li>\n</ul>' },
     { title: 'فۆرم', description: 'form کۆنتەینەری داتاگرتنە؛ label بە input ـەکە پەیوەستە و button دەتوانێت فۆرمەکە بنێرێت.', code: `<form>
   <label for="name">ناو</label>
@@ -265,7 +265,7 @@ const htmlCode = (name) => {
     dialog: '<dialog open style="position:static;margin:20px auto;padding:20px;border:1px solid #cbd5e1;border-radius:12px"><h3>پەیامی گرنگ</h3><p>ئەمە نموونەی دیالۆگە.</p><button>باشە</button></dialog>',
     a: '<a href="https://example.com">سەردانی وێبسایت</a>',
     img: '<img src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 240 100%27%3E%3Crect width=%27240%27 height=%27100%27 fill=%27%23dbeafe%27/%3E%3Ctext x=%27120%27 y=%2757%27 text-anchor=%27middle%27 font-size=%2724%27 fill=%27%231e40af%27%3EHTML image%3C/text%3E%3C/svg%3E" alt="وێنەی نموونەی HTML">',
-    picture: '<picture><source media="(min-width: 600px)" srcset="large.jpg"><img src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 240 100%27%3E%3Crect width=%27240%27 height=%27100%27 fill=%27%23dbeafe%27/%3E%3Ctext x=%27120%27 y=%2757%27 text-anchor=%27middle%27 font-size=%2724%27 fill=%27%231e40af%27%3Eresponsive%3C/text%3E%3C/svg%3E" alt="وێنەی responsive"></picture>',
+    picture: '<picture><source media="(min-width: 600px)" srcset="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=80"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=400&q=80" alt="وێنەی responsive" style="width:100%;max-width:500px;border-radius:12px"></picture>',
     map: '<p>شوێنێک لە وێنەکە هەڵبژێرە:</p><img usemap="#demo-map" width="240" height="100" alt="نەخشەی نموونە" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27240%27 height=%27100%27%3E%3Crect width=%27240%27 height=%27100%27 fill=%27%23dbeafe%27/%3E%3Ctext x=%27120%27 y=%2757%27 text-anchor=%27middle%27 font-size=%2724%27 fill=%27%231e40af%27%3Eclick map%3C/text%3E%3C/svg%3E"><map name="demo-map"><area shape="rect" coords="0,0,240,100" href="#map-demo" alt="ناوچەی هەڵبژێردراو"></map><p id="map-demo">ناوچەکە کلیک کرا.</p>',
     area: '<p>ناوچەی شین لە وێنەکە کلیک بکە:</p><img usemap="#demo-area" width="240" height="100" alt="ناوچەی کلیک‌کراو" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27240%27 height=%27100%27%3E%3Crect width=%27240%27 height=%27100%27 fill=%27%23bfdbfe%27/%3E%3Ctext x=%27120%27 y=%2757%27 text-anchor=%27middle%27 font-size=%2720%27 fill=%27%231e40af%27%3Eکلیک لێرە%3C/text%3E%3C/svg%3E"><map name="demo-area"><area shape="rect" coords="0,0,240,100" href="#area-demo" alt="ناوچەی هەڵبژێردراو"></map><p id="area-demo">ناوچەکە هەڵبژێردرا.</p>',
     form: `<form><label for="email">ئیمەیڵ</label> <input id="email" type="email" placeholder="you@example.com" required> <button type="button" onclick="document.querySelector('#form-result').textContent='فۆرم ئامادەیە'">ناردن</button></form><p id="form-result" role="status"></p>`,
@@ -563,7 +563,7 @@ export const COURSE_LESSON_EXAMPLES = {
   html: [
     { title: 'پەڕەی بنەڕەتی', code: '<!doctype html>\n<html lang="ckb" dir="rtl">\n  <head><meta charset="UTF-8"><title>پەڕەی من</title></head>\n  <body><h1>سڵاو جیهان!</h1></body>\n</html>' },
     { title: 'سەردێڕ و دەق', code: '<h1>ناونیشانی سەرەکی</h1>\n<h2>بابەتێک</h2>\n<p>ئەمە پارەگرافێکی نموونەییە.</p>\n<strong>دەقی گرنگ</strong>' },
-    { title: 'بەستەر و وێنە', code: '<a href="https://example.com">سەردانی وێبسایت</a>\n<img src="photo.jpg" alt="وێنەی سروشت">' },
+    { title: 'بەستەر و وێنە', code: '<a href="https://example.com">سەردانی وێبسایت</a>\n<img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=600&q=80" alt="وێنەی سروشت" style="width:100%;max-width:360px;border-radius:12px">' },
     { title: 'لیست و خشتە', code: '<ul><li>HTML</li><li>CSS</li></ul>\n<table><tr><th>زمان</th><th>ئاست</th></tr><tr><td>HTML</td><td>سەرەتایی</td></tr></table>' },
     { title: 'فۆرم', code: `<form>
   <label for="email">ئیمەیڵ</label>
