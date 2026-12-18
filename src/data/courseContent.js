@@ -25,9 +25,9 @@ export const HTML_FOUNDATION = {
     { title: 'پەڕەی سادە', description: 'سەردێڕ و پارەگراف دوو تاگی بنەڕەتین بۆ پیشاندانی ناوەڕۆکی نووسراو.', code: '<h1>فێرگەی کۆد</h1>\n<p>بەخێربێیت بۆ وانەی HTML.</p>' },
     { title: 'بەستەر و وێنە', description: 'تاگی a بە href بەستەر دروست دەکات؛ img وێنە لە ڕاستەوخۆی بەستەرێکی وێنە پیشان دەدات و alt واتای وێنە بۆ خوێنەری شاشە دەنووسێت.', code: '<a href="https://example.com">سەردانی وێبسایت</a>\n<img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=600&q=80" alt="وێنەی سروشت" style="width:100%;max-width:360px;border-radius:12px">' },
     { title: 'لیست', description: 'ul لیستی خاڵ‌دار دروست دەکات و هەر li دانەیەکی ناو لیستەکەیە.', code: '<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n  <li>JavaScript</li>\n</ul>' },
-    { title: 'فۆرم', description: 'form کۆنتەینەری داتاگرتنە؛ label بە input ـەکە پەیوەستە و button دەتوانێت فۆرمەکە بنێرێت.', code: `<form>
-  <label for="name">ناو</label>
-  <input id="name" name="name" required>
+    { title: 'فۆرم', description: 'form کۆنتەینەری داتاگرتنە؛ label بە input ـەکە پەیوەستە و button دەتوانێت فۆرمەکە بنێرێت.', code: `<form class="demo-form">
+  <h2>زانیاریی کەسی</h2>
+  <label for="name">ناو<input id="name" name="name" placeholder="ناو بنووسە" required></label>
   <button type="button" onclick="document.querySelector('#form-result').textContent='داتا وەرگیرا'">ناردن</button>
 </form>
 <p id="form-result" role="status"></p>` },
@@ -268,10 +268,10 @@ const htmlCode = (name) => {
     picture: '<picture><source media="(min-width: 600px)" srcset="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=80"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=400&q=80" alt="وێنەی responsive" style="width:100%;max-width:500px;border-radius:12px"></picture>',
     map: '<p>شوێنێک لە وێنەکە هەڵبژێرە:</p><img usemap="#demo-map" width="240" height="100" alt="نەخشەی نموونە" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27240%27 height=%27100%27%3E%3Crect width=%27240%27 height=%27100%27 fill=%27%23dbeafe%27/%3E%3Ctext x=%27120%27 y=%2757%27 text-anchor=%27middle%27 font-size=%2724%27 fill=%27%231e40af%27%3Eclick map%3C/text%3E%3C/svg%3E"><map name="demo-map"><area shape="rect" coords="0,0,240,100" href="#map-demo" alt="ناوچەی هەڵبژێردراو"></map><p id="map-demo">ناوچەکە کلیک کرا.</p>',
     area: '<p>ناوچەی شین لە وێنەکە کلیک بکە:</p><img usemap="#demo-area" width="240" height="100" alt="ناوچەی کلیک‌کراو" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27240%27 height=%27100%27%3E%3Crect width=%27240%27 height=%27100%27 fill=%27%23bfdbfe%27/%3E%3Ctext x=%27120%27 y=%2757%27 text-anchor=%27middle%27 font-size=%2720%27 fill=%27%231e40af%27%3Eکلیک لێرە%3C/text%3E%3C/svg%3E"><map name="demo-area"><area shape="rect" coords="0,0,240,100" href="#area-demo" alt="ناوچەی هەڵبژێردراو"></map><p id="area-demo">ناوچەکە هەڵبژێردرا.</p>',
-    form: `<form><label for="email">ئیمەیڵ</label> <input id="email" type="email" placeholder="you@example.com" required> <button type="button" onclick="document.querySelector('#form-result').textContent='فۆرم ئامادەیە'">ناردن</button></form><p id="form-result" role="status"></p>`,
-    label: '<label for="name">ناوت بنووسە:</label> <input id="name" placeholder="ناو">',
-    input: '<label for="email">ئیمەیڵ</label> <input id="email" type="email" placeholder="you@example.com" required>',
-    textarea: '<label for="message">پەیام</label><br><textarea id="message" rows="3" placeholder="پەیامەکەت بنووسە..."></textarea>',
+    form: `<form class="demo-form"><h2>پەیوەندی</h2><label for="email">ئیمەیڵ<input id="email" type="email" placeholder="you@example.com" required></label><button type="button" onclick="document.querySelector('#form-result').textContent='فۆرم ئامادەیە'">ناردن</button></form><p id="form-result" role="status"></p>`,
+    label: '<div class="demo-form"><label for="name">ناوت بنووسە:<input id="name" placeholder="ناو بنووسە"></label></div>',
+    input: '<div class="demo-form"><label for="email">ئیمەیڵ<input id="email" type="email" placeholder="you@example.com" required></label></div>',
+    textarea: '<div class="demo-form"><label for="message">پەیام<textarea id="message" rows="3" placeholder="پەیامەکەت بنووسە..."></textarea></label></div>',
     button: '<button type="button" onclick="this.textContent=\'کلیک کرا!\'">کلیک بکە</button>',
     select: '<label for="language">زمان هەڵبژێرە:</label> <select id="language"><option>HTML</option><option>CSS</option><option>JavaScript</option></select>',
     option: '<label>زمان: <select><option>HTML</option><option selected>CSS</option></select></label>',
@@ -565,7 +565,8 @@ export const COURSE_LESSON_EXAMPLES = {
     { title: 'سەردێڕ و دەق', code: '<h1>ناونیشانی سەرەکی</h1>\n<h2>بابەتێک</h2>\n<p>ئەمە پارەگرافێکی نموونەییە.</p>\n<strong>دەقی گرنگ</strong>' },
     { title: 'بەستەر و وێنە', code: '<a href="https://example.com">سەردانی وێبسایت</a>\n<img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=600&q=80" alt="وێنەی سروشت" style="width:100%;max-width:360px;border-radius:12px">' },
     { title: 'لیست و خشتە', code: '<ul><li>HTML</li><li>CSS</li></ul>\n<table><tr><th>زمان</th><th>ئاست</th></tr><tr><td>HTML</td><td>سەرەتایی</td></tr></table>' },
-    { title: 'فۆرم', code: `<form>
+    { title: 'فۆرم', code: `<form class="demo-form">
+  <h2>پەیوەندی</h2>
   <label for="email">ئیمەیڵ</label>
   <input id="email" name="email" type="email" required>
   <button type="button" onclick="document.querySelector('#form-result').textContent='ئیمەیڵ وەرگیرا'">ناردن</button>
@@ -928,10 +929,12 @@ export const HTML_COMPONENT_EXAMPLES = [
   {
     id: 'html-form', title: 'فۆرم و پشتڕاستکردنەوە', type: 'فۆرم',
     description: 'فۆرم بە label و input، داتاکە ناوخۆیی نیشان دەدات و پەڕەکە نوێ ناکاتەوە.',
-    code: `<form id="course-form">
-  <label for="student-name">ناوت</label>
-  <input id="student-name" name="name" required placeholder="ناو بنووسە">
-      <button id="save-student" type="button">پاشەکەوت</button>
+    code: `<form id="course-form" class="demo-form">
+  <h2>ناوی خویندکار</h2>
+  <label for="student-name">ناوت
+    <input id="student-name" name="name" required placeholder="ناو بنووسە">
+  </label>
+  <button id="save-student" type="button">پاشەکەوت</button>
 </form>
 <p id="form-message" role="status"></p>
 <script>
@@ -1074,5 +1077,5 @@ export function getPreviewDocument(code, { direction = 'rtl', stylesheetUrl = ''
     reportSize();
   })();
   </script>` : '';
-  return `<!doctype html><html lang="ckb" dir="${direction}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${stylesheet}${headMarkup}<style>body{margin:0!important;padding:24px!important;box-sizing:border-box;background:#fff!important;color:#0f172a!important;font:16px/1.7 system-ui,sans-serif!important}body:before{display:none!important}h1,h2,h3,h4,h5,h6{font-weight:bolder;margin-block:0.67em}h1{font-size:2em}h2{font-size:1.5em}h3{font-size:1.17em}h4{font-size:1em}h5{font-size:0.83em}h6{font-size:0.67em}img,video,iframe,canvas,svg{max-width:100%}button{cursor:pointer}.demo-card{box-sizing:border-box;margin:0;padding:20px;border:1px solid #cbd5e1;border-radius:12px;background:#f8fafc;color:#0f172a}.demo-card h1,.demo-card h2,.demo-card h3{margin:8px 0;color:#1d4ed8}.demo-card p{margin:8px 0}.demo-kicker{display:inline-block;margin-bottom:8px;padding:3px 9px;border-radius:999px;background:#dbeafe;color:#1e40af;font-size:12px;font-weight:700}table,.demo-table{width:100%;border-collapse:collapse;text-align:right}th,td{border:1px solid #cbd5e1;padding:8px}input,select,textarea,button{margin:4px;padding:7px;border:1px solid #cbd5e1;border-radius:6px}blockquote{margin:10px 0;padding:10px 16px;border-inline-start:4px solid #2563eb;background:#eff6ff}figure{margin:0}figcaption{margin-top:8px;color:#475569;font-size:14px}</style></head><body>${code}</body>${resizeScript}</html>`;
+  return `<!doctype html><html lang="ckb" dir="${direction}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${stylesheet}${headMarkup}<style>body{margin:0!important;padding:24px!important;box-sizing:border-box;background:#fff!important;color:#0f172a!important;font:16px/1.7 system-ui,sans-serif!important}body:before{display:none!important}h1,h2,h3,h4,h5,h6{font-weight:bolder;margin-block:0.67em}h1{font-size:2em}h2{font-size:1.5em}h3{font-size:1.17em}h4{font-size:1em}h5{font-size:0.83em}h6{font-size:0.67em}img,video,iframe,canvas,svg{max-width:100%}button{cursor:pointer}.demo-card{box-sizing:border-box;margin:0;padding:20px;border:1px solid #cbd5e1;border-radius:12px;background:#f8fafc;color:#0f172a}.demo-card h1,.demo-card h2,.demo-card h3{margin:8px 0;color:#1d4ed8}.demo-card p{margin:8px 0}.demo-kicker{display:inline-block;margin-bottom:8px;padding:3px 9px;border-radius:999px;background:#dbeafe;color:#1e40af;font-size:12px;font-weight:700}table,.demo-table{width:100%;border-collapse:collapse;text-align:right}th,td{border:1px solid #cbd5e1;padding:8px}.demo-form{box-sizing:border-box;width:100%;max-width:520px;margin:0 auto!important;padding:20px!important;border:1px solid #dbe3ee!important;border-radius:16px!important;background:#f8fafc!important;box-shadow:0 12px 30px rgba(15,23,42,.08)!important}.demo-form h2{margin:0 0 14px!important;color:#1e293b!important;font-size:20px!important}.demo-form label{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:7px!important;margin:0 0 12px!important;color:#334155!important;font-size:14px!important;font-weight:700!important}input,select,textarea{box-sizing:border-box;width:100%;margin:0!important;padding:10px 12px!important;border:1px solid #cbd5e1!important;border-radius:9px!important;background:#fff!important;color:#0f172a!important;font:14px/1.6 system-ui,sans-serif!important;outline:none!important}input:focus,select:focus,textarea:focus{border-color:#2563eb!important;box-shadow:0 0 0 3px rgba(37,99,235,.12)!important}button{margin:0!important;padding:9px 16px!important;border:1px solid #2563eb!important;border-radius:9px!important;background:#2563eb!important;color:#fff!important;font:700 14px/1.4 system-ui,sans-serif!important}.demo-form button{width:100%!important}blockquote{margin:10px 0;padding:10px 16px;border-inline-start:4px solid #2563eb;background:#eff6ff}figure{margin:0}figcaption{margin-top:8px;color:#475569;font-size:14px}</style></head><body>${code}</body>${resizeScript}</html>`;
 }
